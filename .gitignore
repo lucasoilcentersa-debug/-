@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.env
+.env.*
+.dev.vars*
+.openai/
+dist/
+*.log
+records/
+backups/
+*.sqlite*
+*.pem
+*Access*.pdf
+*.zip
