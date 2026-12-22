@@ -1,19 +1,17 @@
 # Auto Lube | فحص ما بعد الصيانة
 
-نموذج عربي وإنجليزي لتوثيق فحص المركبة وتوقيع الفني، مع أرشيف مستقل لكل فرع. اختر الفرع وأدخل بيانات المركبة وحدد الخدمات. راجع البنود ووقّع، ثم اختر «معاينة التقرير» وأدخل رمز الفرع واضغط «حفظ في سجل الفرع». يظهر تأكيد الحفظ قبل تنزيل ملف PDF.
+## الفروع
 
-في «سجل الفروع» حدّد الفرع والسنة والشهر واليوم. اختر «الكل» في اليوم لتغطية شهر كامل، أو «الكل» في الشهر لتغطية السنة. يمكن البحث باللوحة وأمر العمل واسم الفني. استخدم رمز الفرع المخصص له أو رمز الإدارة.
+يستخدم الفني رابط الفروع، ويختار الفرع في بيانات المركبة ثم يراجع البنود ويوقّع. يرسل زر «معاينة وإرسال التقرير» الفحص مباشرة إلى سجل الإدارة. بعد ظهور تأكيد الحفظ، يمكن تنزيل التقرير أو بدء فحص جديد. تظهر إعادة المحاولة إذا انقطع الاتصال. لا يتيح رابط الفروع استعراض السجلات المحفوظة.
 
-## Source and storage
+## الإدارة
 
-The public repository contains the bilingual interface, blank forms, server code and synthetic tests. Keep real inspection data, signature files, access codes and production configuration outside Git. A server-side Worker stores each signed inspection in a private R2 bucket under `inspections/<branch>/YYYY/MM/DD/<id>.json` using the selected inspection date. The UI displays save times in Riyadh time. Original typed notes and signature strokes are retained. The PDF is rendered on demand in the selected interface language.
+يفتح رابط الإدارة سجلات اليوم لكل الفروع مع إمكانية التصفية حسب الفرع والسنة والشهر واليوم والبحث برقم اللوحة وأمر العمل واسم الفني. اختر «الكل» في اليوم لعرض الشهر أو في الشهر لعرض السنة. يتحدّث العرض كل 30 ثانية أثناء فتح الصفحة. يمكن للإدارة فتح تقرير محدد وتنزيله باللغة العربية أو الإنجليزية.
 
-## Local testing
+## Deployment and data
 
-Use Node.js 22 or later. Run `npm run build`, then `npm test`. Run `npm run dev` for an isolated in-memory preview on localhost. Only synthetic data belongs in the preview. It has no access to production records. Its test fixtures are excluded from the built Worker.
+The repository contains the web client, blank forms, Worker and synthetic tests. Never commit access links, runtime secrets, signatures or production records. The private R2 bucket uses the existing storage path `inspections/<branch>/YYYY/MM/DD/<id>.json`. The date is the selected inspection date. Displayed submission times use the Riyadh time zone. The PDF is rendered on demand from the saved data and signature.
 
-## Deployment
+Use Node.js 22 or later. Run `npm run build` then `npm test`. For local testing, `npm run dev` starts a loopback-only in-memory preview. Its two links use synthetic credentials and have no access to production. Deploy the built Worker at `dist/server/index.js` with the existing private R2 binding named `BUCKET`. A GitHub push alone does not trigger production deployment.
 
-Deploy the built `dist/server/index.js` as a Worker with an R2 binding named `BUCKET`. Keep public bucket access disabled. Supply `ARCHIVE_KEYS` via runtime secret management. It is a JSON mapping from each branch slug and `admin` to the SHA-256 digest in lowercase hex of a unique, randomly generated 16-character uppercase code (A–Z and 2–9), excluding formatting hyphens. The slugs are defined in `worker/index.js`. The admin code covers all listed branches and the "other" option. Rotate compromised codes in the runtime secret and redeploy. Do not use the development server in production.
-
-Updating this repository does not automatically deploy a new version. The hosted form requires its Worker and storage binding. A static page alone cannot provide shared records.
+Configure `INSPECTION_LINKS` via runtime secret management as a JSON object containing two SHA-256 digests in lowercase hex, under `submit` and `office`. Use distinct random tokens generated from 24 bytes each, base64url-encoded to 32 characters without padding. Share the /branches URL with the submit token as its fragment only with staff. Share the /admin URL with the office token as its fragment only with management. The browser sends the credential to the API in a request header. Each operation is authorized independently on the server. Rotate the corresponding runtime digest and issue a new link if one is disclosed. Previous branch and management codes are no longer accepted.

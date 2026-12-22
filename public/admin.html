@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-mode="office"><head>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#112c49"><title>أوتو لوب | سجل الفروع</title>
+<link rel="stylesheet" href="style.css">
+</head><body class="pending"><div id="gate" class="wrap" role="status">أوتو لوب · جارٍ فتح السجل…</div>
+<header><div class="wrap bar">
+<div class="brand"><div class="logo"><img src="header.jpeg" alt="Auto Lube" id="brand"></div><div class="company"><img src="header.jpeg" alt="شركة أوتو لوب"></div></div>
+<nav><button type="button" class="btn" id="language">English</button></nav></div></header>
+<main class="wrap" id="office">
+<div class="intro"><div><h1 id="heading"></h1><p id="summary"></p></div>
+<button id="refresh" class="btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6M4 20v-6h6M20 10a8 8 0 0 0-15-2M4 14a8 8 0 0 0 15 2"/></svg><span id="refreshText"></span></button></div>
+<section class="filters">
+<div class="archiveFilters">
+<label><span id="branchTitle"></span><select id="viewBranch"></select></label>
+<label><span id="yearTitle"></span><select id="year"></select></label>
+<label><span id="monthTitle"></span><select id="month"></select></label>
+<label><span id="dayTitle"></span><select id="day"></select></label>
+</div>
+<div class="searchLine"><input type="search" id="findRecord" autocomplete="off"><button class="btn" id="today" type="button"></button></div>
+</section>
+<div id="metrics" hidden><div><span id="totalLabel"></span><strong id="numTotal"></strong></div><div><span id="doneLabel"></span><strong id="numDone"></strong></div><div><span id="holdLabel"></span><strong id="numHeld"></strong></div></div>
+<section><div id="listNotice" role="status"></div><div class="spread"><p id="resultCount"></p><span id="updated"></span></div><div id="results"></div></section>
+</main>
+<dialog id="report"><div class="toolbar"><button id="close" class="btn"></button><a id="download" class="btn primary" download></a></div><div id="pages"></div></dialog>
+<script src="data.js"></script><script src="english.js"></script><script src="report.js"></script><script src="shared.js"></script><script src="admin.js"></script></body></html>

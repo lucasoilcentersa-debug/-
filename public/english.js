@@ -49,12 +49,6 @@ const enGroups=[
 ];
 const enShort=['Engine oil & filter','Transmission fluid & filter','Brake fluid','Brake disc resurfacing','Coolant','Power steering fluid','Injector cleaning','Throttle body cleaning'];
 const translations={
-'سجل الفروع':'Branch records','إغلاق':'Close','اختر الفرع والتاريخ، ثم أدخل رمز الفرع أو رمز الإدارة.':'Select a branch and date, then enter the branch or management code.',
-'السنة':'Year','الشهر':'Month','اليوم':'Day','رمز الدخول':'Access code','عرض السجلات':'View records','رمز الفرع':'Branch code','حفظ في سجل الفرع':'Save to branch records',
-'بحث باللوحة أو أمر العمل أو اسم الفني':'Search by plate, order or technician','بحث في السجلات':'Search records',
-'بعد المعاينة، احفظ التقرير برمز الفرع قبل بدء فحص جديد.':'After previewing, use your branch code to save the report before starting a new inspection.',
-'معاينة التقرير':'Preview report','إغلاق التقرير':'Close report',
-
 'أوتو لوب | فحص ما بعد الصيانة':'Auto Lube | Post-service inspection',
 'فحص ما بعد الصيانة':'Post-service inspection',
 'نموذج PDF فارغ':'Blank PDF form',
@@ -63,6 +57,9 @@ const translations={
 'حدّد الخدمات المنفذة، ثم ضع علامة صح أمام كل بند تحققت منه.':'Select the services performed, then tick each item you have checked.',
 'تقدّم الفحص':'Progress',
 'بيانات المركبة':'Vehicle details',
+
+'عند المعاينة يُرسل التقرير تلقائيًا إلى سجل الفرع المحدد.':'Previewing automatically sends the report to the selected branch’s records.',
+'معاينة وإرسال التقرير':'Preview and submit','إعادة الإرسال':'Retry submission','إغلاق التقرير':'Close report',
 'الفرع':'Branch','اختر الفرع':'Select a branch','جدة – المحمدية':'Jeddah – Al Mohammadiyah','جدة – النزهة':'Jeddah – Al Nuzhah','الرياض – خريص':'Riyadh – Khurais','الرياض – الوادي':'Riyadh – Al Wadi','الخبر':'Al Khobar','أبها':'Abha','مكة المكرمة':'Makkah','الطائف':'Taif','فرع آخر':'Other branch','اسم الفرع':'Branch name',
 'رقم أمر العمل':'Work order number','رقم الأمر أو الفاتورة':'Order or invoice number','التاريخ':'Date','نوع المركبة والموديل':'Vehicle model and year','مثال، كامري 2024':'e.g. Camry 2024','رقم اللوحة':'Plate number','أ ب ج 1234':'ABC 1234','الممشى (كم)':'Odometer (km)',
 'الخدمات المنفذة':'Services performed','لا ينطبق':'N/A',
@@ -74,7 +71,7 @@ const translations={
 'توقيع الفني':'Technician signature','مسح التوقيع':'Clear signature','ارسم توقيعك':'Draw your signature','وقّع هنا':'Sign here',
 'تبقى المسودة في هذا التبويب. احفظ التقرير قبل بدء فحص جديد.':'This tab holds your draft. Save the report before starting a new inspection.',
 'معاينة وحفظ PDF':'Preview and save PDF','بدء فحص جديد؟':'Start a new inspection?',
-'ستُمسح بيانات المركبة وعلامات الفحص والتوقيع من هذا التبويب. تأكد من حفظ التقرير أولًا.':'This will clear the vehicle details, checks and signature from this tab. Save your report first.',
+'ستُمسح بيانات المركبة وعلامات الفحص والتوقيع من هذا التبويب. تأكد من ظهور تأكيد الإرسال أولًا.':'This will clear the vehicle details, checks and signature from this tab. Check for a submission receipt first.',
 'بدء فحص جديد':'Start new inspection','رجوع':'Cancel','رجوع للتعديل':'Back to edit','حفظ PDF':'Save PDF',
 'تعذّر الاحتفاظ بالمسودة. احفظ التقرير قبل مغادرة الصفحة.':'Draft storage is unavailable. Save the report before leaving.',
 'التسليم موقوف':'Vehicle release on hold','اختر خدمة واحدة على الأقل':'Select at least one service','الفحص غير مكتمل • المتبقي ':'Checks remaining • ',

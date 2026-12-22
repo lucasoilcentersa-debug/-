@@ -1,8 +1,9 @@
 import {createHash} from 'node:crypto';
+export const branchTest='DEMO'.repeat(8),officeTest='ROOT'.repeat(8);
 export function mockEnv(){
  const storage=new Map();
  const digest=k=>createHash('sha256').update(k).digest('hex');
- return {ARCHIVE_KEYS:JSON.stringify({nuzhah:digest('DEMO'.repeat(4)),taif:digest('TEST'.repeat(4)),admin:digest('ROOT'.repeat(4))}),
+ return {INSPECTION_LINKS:JSON.stringify({submit:digest(branchTest),office:digest(officeTest)}),
  BUCKET:{
   async put(key,body,opts){if(storage.has(key)&&opts.onlyIf.etagDoesNotMatch==='*')return null;storage.set(key,{key,body,...opts});return {key}},
   async get(key){return storage.get(key)},

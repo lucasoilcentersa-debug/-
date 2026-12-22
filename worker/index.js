@@ -39,23 +39,27 @@ function cleanRecord(r,branch){
 const prefix=(branch,date)=>'inspections/'+branch+'/'+date.replaceAll('-','/')+'/';
 async function archive(req,env){
  if(req.method!=='POST')return fail(405);
- if(!env.BUCKET||!env.ARCHIVE_KEYS)return fail(503);
- const key=req.headers.get('x-branch-key')||'';
+ if(!env.BUCKET||!env.INSPECTION_LINKS)return fail(503);
+ const key=req.headers.get('x-inspection-link')||'';
+ if(!/^[A-Za-z0-9_-]{32}$/.test(key))return fail(403);
+ const links=JSON.parse(env.INSPECTION_LINKS);
+ const fingerprint=await digest(key);
+ const mode=fingerprint===links.office?'office':fingerprint===links.submit?'submit':null;
+ if(!mode)return fail(403);
  const branch=req.headers.get('x-branch-id');
- if(!branchIds.includes(branch)||!key||key.length>64)return fail(403);
- const codes=JSON.parse(env.ARCHIVE_KEYS);
- const fingerprint=await digest(key.toUpperCase());
- const admin=fingerprint===codes.admin;
- if(!admin&&(branch==='other'||codes[branch]!==fingerprint))return fail(403);
  if(Number(req.headers.get('content-length')||0)>900000)return fail(413);
  let arg;
  try{const s=await req.text();if(s.length>900000)return fail(413);arg=JSON.parse(s)}catch{return fail(400)}
  const store=env.BUCKET;
  if(!arg||typeof arg!=='object')return fail(400);
+ if(arg.action==='verify')return arg.mode===mode?reply({valid:true}):fail(403);
+ if(!branchIds.includes(branch))return fail(403);
+ if(mode==='submit'&&arg.action!=='save')return fail(403);
+ if(mode==='office'&&!['list','get'].includes(arg.action))return fail(403);
  if(arg.action==='save'){
   const record=cleanRecord(arg.record,branch);
   if(!record)return fail(422);
-  const id=await digest(JSON.stringify(record));
+  const id=await digest(JSON.stringify({...record,lang:undefined}));
   const name=prefix(branch,record.data.date)+id+'.json';
   const savedAt=new Date().toISOString();
   const {order,plate,tech,custom}=record.data;
@@ -100,7 +104,7 @@ export default {
    try{return await archive(request,env)}catch{return fail(503)}
   }
   if(!['GET','HEAD'].includes(request.method))return fail(405);
-  const file=assets[path==='/'?'/index.html':path];
+  const file=assets[path==='/admin'?'/admin.html':['/','/branches'].includes(path)?'/index.html':path];
   if(!Array.isArray(file))return fail(404);
   const [mime,b64]=file;
   const raw=atob(b64),data=new Uint8Array(raw.length);
