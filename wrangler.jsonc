@@ -1,0 +1,7 @@
+{
+  "name": "autolube-inspection",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2025-09-01",
+  "build": { "command": "node scripts/build.mjs" },
+  "r2_buckets": [ { "binding": "BUCKET", "bucket_name": "autolube-inspection-records" } ]
+}

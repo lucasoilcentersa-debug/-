@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#112c49"><title>أوتو لوب | فحص ما بعد الصيانة</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap bar">
+<div class="brand"><div class="logo"><img src="header.jpeg" alt="Auto Lube" id="brand"></div><div class="company"><img src="header.jpeg" alt="شركة أوتو لوب"></div></div>
+<nav><button type="button" class="btn" id="language">English</button><a id="blank" href="AutoLube_Checklist.pdf" target="_blank" rel="noopener" class="btn plain" aria-label="نموذج PDF فارغ"><i data-icon="file"></i><span>نموذج فارغ</span></a>
+<button type="button" id="start" class="btn"><i data-icon="plus"></i>فحص جديد</button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><h1>فحص ما بعد الصيانة</h1><p>حدّد الخدمات المنفذة، ثم ضع علامة صح أمام كل بند تحققت منه.</p></div>
+<div class="archiveNav"><button id="archiveOpen" class="btn" type="button"><i data-icon="file"></i>سجل الفروع</button><div class="progress" role="status"><div class="circle"><b id="pc">0%</b></div><div><strong>تقدّم الفحص</strong><p id="done">0 من 6 بنود</p></div></div></div></div>
+<form id="sheet" autocomplete="off">
+<section><h2><i data-icon="car"></i>بيانات المركبة</h2>
+<div class="fields">
+<label>الفرع<select id="branch"><option value="">اختر الفرع</option><option>جدة – المحمدية</option><option>جدة – النزهة</option><option>الرياض – خريص</option><option>الرياض – الوادي</option><option>الخبر</option><option>أبها</option><option>مكة المكرمة</option><option>الطائف</option><option>فرع آخر</option></select>
+<input id="custom" placeholder="اسم الفرع" aria-label="اسم الفرع" maxlength="36" hidden></label>
+<label>رقم أمر العمل<input id="order" maxlength="28" placeholder="رقم الأمر أو الفاتورة"></label>
+<label>التاريخ<input type="date" id="date"></label>
+<label>نوع المركبة والموديل<input id="vehicle" maxlength="42" placeholder="مثال، كامري 2024"></label>
+<label>رقم اللوحة<input id="plate" maxlength="22" placeholder="أ ب ج 1234"></label>
+<label>الممشى (كم)<input id="km" maxlength="10" inputmode="numeric" placeholder="0"></label>
+</div></section>
+<section id="services"><div class="spread"><h2><i data-icon="tool"></i>الخدمات المنفذة</h2><span class="counter" id="count">0 من 8</span></div>
+<div id="choices"></div></section>
+<div id="checks"></div>
+<section><h2><i data-icon="note"></i>الملاحظات والتوصيات</h2>
+<div class="two"><label>الخلل أو الملاحظة<textarea id="issue" rows="3" maxlength="650" placeholder="صف الخلل ومكانه إن وجد"></textarea></label>
+<label>الإجراء أو التوصية<textarea id="advice" rows="3" maxlength="650" placeholder="ما الإجراء المتخذ أو الصيانة المقترحة؟"></textarea></label></div>
+<label class="hold"><input type="checkbox" id="hold"><span>إيقاف التسليم لوجود خلل يمسّ السلامة</span></label>
+<p class="warn" id="warning" hidden>أبلغ المسؤول وسجّل سبب الإيقاف في خانة الخلل. سيظهر الإيقاف في التقرير.</p>
+</section>
+<section><h2><i data-icon="sign"></i>اعتماد الفني</h2>
+<div class="two"><div><label>اسم الفني<input id="tech" maxlength="55" placeholder="الاسم الكامل"></label><p class="small">وقّع بإصبعك أو بالقلم داخل الإطار. يظهر التوقيع أسفل التقرير.</p></div>
+<div><div class="spread"><label for="pad">توقيع الفني</label><button type="button" class="clear" id="erase">مسح التوقيع</button></div>
+<div id="paper"><canvas id="pad" width="1100" height="330" tabindex="0" aria-label="ارسم توقيعك"></canvas><span id="hint">وقّع هنا</span></div></div></div></section>
+<div class="actions"><div><strong id="state"></strong><p class="small" id="privacy">بعد المعاينة، احفظ التقرير برمز الفرع قبل بدء فحص جديد.</p></div>
+<button class="btn primary" id="show" type="button"><i data-icon="file"></i>معاينة التقرير</button></div>
+</form></main>
+<dialog id="reset"><h2>بدء فحص جديد؟</h2><p>ستُمسح بيانات المركبة وعلامات الفحص والتوقيع من هذا التبويب. تأكد من حفظ التقرير أولًا.</p><nav><button class="btn primary" id="confirm">بدء فحص جديد</button><button class="btn" id="cancel">رجوع</button></nav></dialog>
+<dialog id="report"><div class="toolbar"><button id="close" class="btn">رجوع للتعديل</button><a id="download" class="btn primary" download><i data-icon="download"></i>حفظ PDF</a></div><div id="savePanel">
+<form id="archiveSave">
+<div><strong id="saveTitle"></strong><p class="small" id="saveNote"></p></div>
+<label>رمز الفرع<input type="password" id="saveCode" autocomplete="off" maxlength="40" autocapitalize="characters" spellcheck="false" required></label>
+<button type="submit" id="saveButton" class="btn primary">حفظ في سجل الفرع</button></form>
+<div role="status" id="saveResult"></div></div>
+<div id="pages"></div></dialog>
+<dialog id="archive">
+<div class="spread"><h2><i data-icon="file"></i>سجل الفروع</h2><button id="exitArchive" type="button" class="btn">إغلاق</button></div>
+<p class="small">اختر الفرع والتاريخ، ثم أدخل رمز الفرع أو رمز الإدارة.</p>
+<form id="query" autocomplete="off">
+<div class="archiveFilters">
+<label>الفرع<select id="viewBranch" required></select></label>
+<label>السنة<select id="year" required></select></label>
+<label>الشهر<select id="month"></select></label>
+<label>اليوم<select id="day"></select></label>
+</div>
+<div class="authRow"><label>رمز الدخول<input type="password" id="viewCode" required autocomplete="off" maxlength="40" autocapitalize="characters" spellcheck="false"></label><button id="listButton" class="btn primary">عرض السجلات</button></div>
+</form>
+<div id="listNotice" role="status"></div>
+<div id="filterBox" hidden><input type="search" id="findRecord" placeholder="بحث باللوحة أو أمر العمل أو اسم الفني" aria-label="بحث في السجلات"><p id="resultCount" class="small"></p></div>
+<div id="results"></div>
+</dialog>
+<div id="message" role="alert" hidden></div>
+<script src="data.js"></script><script src="english.js"></script><script src="report.js"></script><script src="archive.js"></script><script src="app.js"></script></body></html>
